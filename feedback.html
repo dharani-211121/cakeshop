@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charvi's Cake Shop - Feedback</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="menu-bar">
+    <ul>
+      <a href="index.html"><img src="logo2a.png" width="120" height="98" alt="Cake Shop Logo"></a>
+      <li><a href="index.html">Home</a></li>  
+      <li><a href="greeksspecial.html">Special Cakes</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="frame.html">Contact</a></li>
+      <li class="active"><a href="feedback.html">Feedback</a></li>
+    </ul>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <p>We Value Your Feedback</p>
+    </div>
+  </section>
+
+  <!-- Feedback Form -->
+  <main class="container" style="padding:60px 20px; max-width:600px; margin:auto; background:rgba(255,255,255,0.95); border-radius:15px;">
+    <h2 style="font-family:'Bodoni MT', serif; font-size:2rem; margin-bottom:30px; text-align:center; color:#5a3e36;">Feedback Form</h2>
+    <form id="feedbackForm" action="backend/feedback_process.php" method="POST">
+      <label>Name:</label><br>
+      <input type="text" name="name" style="width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc;" placeholder="Your Name" required><br>
+      
+      <label>Email:</label><br>
+      <input type="email" name="email" style="width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc;" placeholder="Your Email" required><br>
+      
+      <label>Message:</label><br>
+      <textarea name="message" style="width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc;" rows="5" placeholder="Your Message" required></textarea><br>
+      
+      <button type="submit" class="order-btn" style="width:100%; font-size:1.2rem;">Submit</button>
+    </form>
+  </main>
+
+  
+  <!-- Footer -->
+  <footer class="menu-bar" style="margin-top:50px;">
+    <ul style="justify-content:center; flex-wrap:wrap; background:transparent;">
+      <li style="color:white; font-weight:bold; margin:5px;">© 2025 Charvi's Cake Shop • Made with ❤️ in Madurai</li>
+      <li><a href="#"><i class="fab fa-facebook"></i></a></li>
+      <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+      <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+    </ul>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('status') === 'success') {
+      alert('✅ Your feedback has been submitted. Thank you!');
+      history.replaceState(null, '', window.location.pathname);
+      document.getElementById("feedbackForm").reset();
+    }
+    if (params.get('status') === 'error') {
+      alert('⚠️ There was an error submitting your feedback. Please try again.');
+    }
+  </script>
+
+
+</body>
+</html>
+
+
+

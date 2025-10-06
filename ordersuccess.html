@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charvi's Cake Shop - Order Success </title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    
+    .success-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 80vh;
+      padding: 50px 20px;
+    }
+
+    .success-box {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .success-box i {
+      font-size: 5rem;
+      color: #28a745;
+      margin-bottom: 20px;
+    }
+
+    .success-box h1 {
+      font-family: 'Bodoni MT', serif;
+      font-size: 32px;
+      color: darkred;
+      margin-bottom: 15px;
+    }
+
+    .success-box p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    #order-id {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .checkout-btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 15px 30px;
+      font-size: 18px;
+      background: darkred;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background: hsl(358, 100%, 80%);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    @media (max-width: 600px) {
+      .success-box {
+        padding: 30px 20px;
+      }
+
+      .success-box h1 {
+        font-size: 28px;
+      }
+
+      .checkout-btn {
+        font-size: 16px;
+        padding: 12px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="menu-bar">
+      <ul>
+        <li class="logo"><a href="index.html"><img src="logo2a.png" width="120" height="98" alt="Logo"></a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="greeksspecial.html">Greeks Special</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="frame.html">Contact</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Success Message -->
+  <main class="success-section">
+    <div class="success-box">
+      <i class="fas fa-check-circle"></i>
+      <h1>Order Placed Successfully!</h1>
+      <p>Thank you for shopping with <strong>Charvi's Cake Shop</strong>.<br>
+      Your order has been placed and will be delivered soon.</p>
+
+      <!-- Order ID -->
+      <p id="order-id"></p>
+
+      <a href="index.html" class="checkout-btn">Back to Home</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Greeks Cake Shop. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Generate random Order ID
+    function generateOrderId() {
+      return "ORD" + Math.floor(10000 + Math.random() * 90000);
+    }
+
+    document.getElementById("order-id").textContent = "Your Order ID: " + generateOrderId();
+  </script>
+</body>
+</html>
